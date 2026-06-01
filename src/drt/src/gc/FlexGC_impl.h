@@ -31,6 +31,11 @@ class dbTechLayerCutSpacingTableDefRule;
 }
 
 namespace drt {
+
+// Mirror of the declaration in gc/FlexGC.h so the symbol is visible
+// to every FlexGC_*.cpp without depending on header inclusion order.
+extern bool g_flexgc_check_fixed_fixed;
+
 class FlexGCWorkerRegionQuery
 {
  public:

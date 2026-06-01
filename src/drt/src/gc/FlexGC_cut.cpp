@@ -436,7 +436,8 @@ void FlexGCWorker::Impl::checkLef58CutSpacingTbl(
   auto& workerRegionQuery = getWorkerRegionQuery();
   workerRegionQuery.queryMaxRectangle(queryBox, queryLayerNum, results);
   for (auto& [box, ptr] : results) {
-    if (isFixedVia(ptr, router_cfg_) && isFixedVia(viaRect, router_cfg_)) {
+    if (!g_flexgc_check_fixed_fixed && isFixedVia(ptr, router_cfg_)
+        && isFixedVia(viaRect, router_cfg_)) {
       continue;
     }
     if (ptr->getPin() == viaRect->getPin()) {
@@ -506,7 +507,8 @@ void FlexGCWorker::Impl::checKeepOutZone_main(gcRect* rect,
     allResults.insert(allResults.end(), results.begin(), results.end());
   }
   for (auto& [box, ptr] : allResults) {
-    if (isFixedVia(ptr, router_cfg_) && isFixedVia(rect, router_cfg_)) {
+    if (!g_flexgc_check_fixed_fixed && isFixedVia(ptr, router_cfg_)
+        && isFixedVia(rect, router_cfg_)) {
       continue;
     }
     if (ptr->getPin() == rect->getPin()) {
@@ -600,7 +602,8 @@ void FlexGCWorker::Impl::checkMetalWidthViaTable_main(gcRect* rect)
     if (below_rect == nullptr) {
       continue;
     }
-    if (below_rect->isFixed() && above_rect->isFixed() && rect->isFixed()) {
+    if (!g_flexgc_check_fixed_fixed && below_rect->isFixed()
+        && above_rect->isFixed() && rect->isFixed()) {
       continue;
     }
     odb::Rect markerBox(
@@ -840,7 +843,8 @@ void FlexGCWorker::Impl::checkCutSpacingTableOrthogonal_helper(
     if (rect3 == rect1 || rect3 == rect2) {
       continue;
     }
-    if (rect1->isFixed() && rect2->isFixed() && rect3->isFixed()) {
+    if (!g_flexgc_check_fixed_fixed && rect1->isFixed() && rect2->isFixed()
+        && rect3->isFixed()) {
       continue;
     }
     bool is_violating = false;

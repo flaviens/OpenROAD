@@ -4,6 +4,7 @@
 #include "gc/FlexGC.h"
 
 #include <algorithm>
+#include <cstdlib>
 #include <iterator>
 #include <limits>
 #include <memory>
@@ -26,6 +27,15 @@
 #include "utl/Logger.h"
 
 namespace drt {
+
+// Definition of the global toggle declared in FlexGC.h. Initialised once at
+// program start from the OPENROAD_FLEXGC_CHECK_FIXED_FIXED environment
+// variable. Defaults to false so behaviour is identical to the historical
+// build unless the user opts in.
+bool g_flexgc_check_fixed_fixed = []() {
+  const char* env = std::getenv("OPENROAD_FLEXGC_CHECK_FIXED_FIXED");
+  return env != nullptr && env[0] != '\0';
+}();
 
 namespace {
 

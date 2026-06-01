@@ -649,7 +649,7 @@ void FlexGCWorker::Impl::checkMetalEndOfLine_eol_hasEol_check(
   if (ptr->getPin() == edge->getPin()) {
     return;
   }
-  if (edge->isFixed() && ptr->isFixed()) {
+  if (!g_flexgc_check_fixed_fixed && edge->isFixed() && ptr->isFixed()) {
     return;
   }
 
@@ -946,7 +946,7 @@ void FlexGCWorker::Impl::checkMetalEOLkeepout_helper(
   if (rect->getPin() == edge->getPin()) {
     return;
   }
-  if (edge->isFixed() && rect->isFixed()) {
+  if (!g_flexgc_check_fixed_fixed && edge->isFixed() && rect->isFixed()) {
     return;
   }
   if (!gtl::intersects(queryRect, *rect, false)) {
@@ -1150,7 +1150,7 @@ void FlexGCWorker::Impl::checkMetalEndOfLine_ext_helper(
   frSquaredDistance reqDistSqr
       = constraint->getMinSpacing()
         * (frSquaredDistance) constraint->getMinSpacing();
-  if (edge1->isFixed() && edge2->isFixed()) {
+  if (!g_flexgc_check_fixed_fixed && edge1->isFixed() && edge2->isFixed()) {
     return;
   }
   if (edge1->getPin() == edge2->getPin()) {

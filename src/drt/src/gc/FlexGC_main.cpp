@@ -430,7 +430,7 @@ void FlexGCWorker::Impl::checkMetalSpacing_prl(
     bool checkPolyEdge)
 {
   // no violation if fixed shapes
-  if (rect1->isFixed() && rect2->isFixed()) {
+  if (!g_flexgc_check_fixed_fixed && rect1->isFixed() && rect2->isFixed()) {
     return;
   }
   auto layerNum = rect1->getLayerNum();
@@ -588,7 +588,7 @@ void FlexGCWorker::Impl::checkMetalSpacing_short_obs(
     gcRect* rect2,
     const gtl::rectangle_data<frCoord>& markerRect)
 {
-  if (rect1->isFixed() && rect2->isFixed()) {
+  if (!g_flexgc_check_fixed_fixed && rect1->isFixed() && rect2->isFixed()) {
     return;
   }
   bool isRect1Obs = rect1->getNet()->isBlockage();
@@ -735,7 +735,7 @@ void FlexGCWorker::Impl::checkMetalSpacing_short(
   auto layerNum = rect1->getLayerNum();
   auto net1 = rect1->getNet();
   auto net2 = rect2->getNet();
-  if (rect1->isFixed() && rect2->isFixed()) {
+  if (!g_flexgc_check_fixed_fixed && rect1->isFixed() && rect2->isFixed()) {
     return;
   }
 
@@ -1052,7 +1052,8 @@ void FlexGCWorker::Impl::checkMetalSpacing_wrongDir(gcPin* pin, frLayer* layer)
               }
 
               // no violation if fixed shapes
-              if (edge->isFixed() && ptr->isFixed()) {
+              if (!g_flexgc_check_fixed_fixed && edge->isFixed()
+                  && ptr->isFixed()) {
                 continue;
               }
 
@@ -1258,7 +1259,7 @@ void FlexGCWorker::Impl::checkMetalCornerSpacing_main(
       }
       // no violation if fixed
       // if (corner->isFixed() && rect->isFixed() && objPtr->isFixed()) {
-      if (rect->isFixed() && objPtr->isFixed()) {
+      if (!g_flexgc_check_fixed_fixed && rect->isFixed() && objPtr->isFixed()) {
         // if (corner->isFixed() && rect->isFixed()) {
         continue;
       }
@@ -1429,7 +1430,8 @@ void FlexGCWorker::Impl::checkWidthTableOrth_main(gcCorner* corner1,
   if (corner2->getType() != frCornerTypeEnum::CONCAVE) {
     return;
   }
-  if (corner1->isFixed() && corner2->isFixed()) {
+  if (!g_flexgc_check_fixed_fixed && corner1->isFixed()
+      && corner2->isFixed()) {
     return;
   }
   const auto layer_num = corner1->getLayerNum();
@@ -1697,7 +1699,8 @@ void FlexGCWorker::Impl::checkMetalShape_lef58MinStep_noBetweenEol(
     }
 
     // skip if all edges are fixed
-    if (startEdge->isFixed() && startEdge->getNextEdge()->isFixed()
+    if (!g_flexgc_check_fixed_fixed && startEdge->isFixed()
+        && startEdge->getNextEdge()->isFixed()
         && startEdge->getNextEdge()->getNextEdge()->isFixed()) {
       continue;
     }
@@ -1795,7 +1798,8 @@ void FlexGCWorker::Impl::checkMetalShape_lef58MinStep_minAdjLength(
       }
     }
     // skip if all edges are fixed
-    if (startEdge->isFixed() && nextEdge->isFixed() && prevEdge->isFixed()) {
+    if (!g_flexgc_check_fixed_fixed && startEdge->isFixed()
+        && nextEdge->isFixed() && prevEdge->isFixed()) {
       continue;
     }
     if (!violating) {
@@ -2475,7 +2479,7 @@ void FlexGCWorker::Impl::checkCutSpacing_short(
     return;
   }
   // skip fixed shape
-  if (rect1->isFixed() && rect2->isFixed()) {
+  if (!g_flexgc_check_fixed_fixed && rect1->isFixed() && rect2->isFixed()) {
     return;
   }
 
@@ -2600,7 +2604,7 @@ void FlexGCWorker::Impl::checkCutSpacing_spc(
     return;
   }
   // no violation if fixed shapes
-  if (rect1->isFixed() && rect2->isFixed()) {
+  if (!g_flexgc_check_fixed_fixed && rect1->isFixed() && rect2->isFixed()) {
     return;
   }
 

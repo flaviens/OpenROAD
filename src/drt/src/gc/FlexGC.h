@@ -23,6 +23,15 @@ class FlexDRWorker;
 class gcNet;
 class gcPin;
 
+// When true, FlexGC's geometric rule checks treat shape pairs that are both
+// marked fixed as ordinary candidates for DRC, rather than short-circuiting
+// out on entry. The default keeps the historical behaviour (skip on
+// fixed-vs-fixed). Set the environment variable
+// OPENROAD_FLEXGC_CHECK_FIXED_FIXED to a non-empty value to opt into checking
+// fixed-vs-fixed pairs (so user-supplied DEF FIXED geometry cannot bypass DRC
+// silently).
+extern bool g_flexgc_check_fixed_fixed;
+
 class FlexGCWorker
 {
  public:

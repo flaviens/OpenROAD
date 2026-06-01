@@ -86,7 +86,8 @@ void FlexGCWorker::Impl::checkOrthRectsMetSpcTblInf(
         if (distSquared == 0) {  // short!
           continue;  // shorts are already checked in checkMetalSpacing_main
         }
-        if (rects[i]->isFixed() && rects[j]->isFixed()) {
+        if (!g_flexgc_check_fixed_fixed && rects[i]->isFixed()
+            && rects[j]->isFixed()) {
           continue;
         }
         auto lNum = rects[i]->getLayerNum();
